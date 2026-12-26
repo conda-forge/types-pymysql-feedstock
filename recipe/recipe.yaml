@@ -2,42 +2,47 @@
 schema_version: 1
 
 context:
-  name: types-PyMySQL
+  name:
   version: "1.2.4.20261226"
 
 package:
-  name: ${{ name | lower }}
+  name: types-pymysql
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/types_pymysql-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/t/types-pymysql/types_pymysql-${{ version }}.tar.gz
   sha256: 7a816eb04079c174fc2b7e42caf0b60944980cb165f30647fe693f903a4376fc
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
     - pip
-    - setuptools
+    - setuptools >=82.0.1
     - python ${{ python_min }}.*
   run:
     - python >=${{ python_min }}
 
 tests:
   - package_contents:
+      strict: true
       site_packages:
-        - pymysql-stubs/__init__.pyi
+        - pymysql-stubs/*.{pyi,typed,toml}
+        - types_pymysql-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
 
 about:
-  homepage: https://github.com/python/typeshed
+  homepage: https://pypi.org/project/types-pymysql
+  repository: https://github.com/python/typeshed/tree/main/stubs/PyMySQL
   summary: Typing stubs for PyMySQL
   license: Apache-2.0 AND MIT
   license_file: LICENSE
