@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name:
-  version: "1.2.4.20261226"
+  version: "1.2.4.20261229"
 
 package:
   name: types-pymysql
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/t/types-pymysql/types_pymysql-${{ version }}.tar.gz
-  sha256: 7a816eb04079c174fc2b7e42caf0b60944980cb165f30647fe693f903a4376fc
+  sha256: 152c75d9ea5a38d6d58e5a5d0e76818f91823f7e8b915e47bb746576961c3832
 
 build:
   number: 0
